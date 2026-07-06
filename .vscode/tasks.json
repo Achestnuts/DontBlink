@@ -1,0 +1,88 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "还原",
+      "type": "process",
+      "command": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "args": [
+        "restore",
+        "${workspaceFolder}\\DontBlink.slnx"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "构建",
+      "type": "process",
+      "command": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "args": [
+        "build",
+        "${workspaceFolder}\\DontBlink.slnx",
+        "--configuration",
+        "Debug"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "测试",
+      "type": "process",
+      "command": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "args": [
+        "test",
+        "${workspaceFolder}\\DontBlink.slnx",
+        "--configuration",
+        "Debug"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "运行静态 MVP",
+      "type": "process",
+      "command": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}\\src\\DontBlink.App\\DontBlink.App.csproj",
+        "--configuration",
+        "Debug"
+      ],
+      "dependsOn": "构建",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "发布便携包",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\build\\Publish.ps1",
+        "-SkipInstaller"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "生成发布包",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\build\\Publish.ps1"
+      ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

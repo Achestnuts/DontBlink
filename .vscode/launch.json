@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "调试 DontBlink 静态 MVP",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}\\src\\DontBlink.App\\bin\\Debug\\net10.0-windows10.0.19041.0\\DontBlink.App.exe",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "构建",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}

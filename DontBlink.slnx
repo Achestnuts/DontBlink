@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="src/DontBlink.Core/DontBlink.Core.csproj" />
+  <Project Path="src/DontBlink.Infrastructure/DontBlink.Infrastructure.csproj" />
+  <Project Path="src/DontBlink.Platform.Windows/DontBlink.Platform.Windows.csproj" />
+  <Project Path="src/DontBlink.Overlay.Windows/DontBlink.Overlay.Windows.csproj" />
+  <Project Path="src/DontBlink.App/DontBlink.App.csproj" />
+  <Project Path="tests/DontBlink.App.Tests/DontBlink.App.Tests.csproj" />
+  <Project Path="tests/DontBlink.Core.Tests/DontBlink.Core.Tests.csproj" />
+  <Project Path="tests/DontBlink.Infrastructure.Tests/DontBlink.Infrastructure.Tests.csproj" />
+</Solution>

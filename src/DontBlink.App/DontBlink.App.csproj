@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Nullable>enable</Nullable>
+    <Version>0.1.1</Version>
+    <AssemblyVersion>0.1.1.0</AssemblyVersion>
+    <FileVersion>0.1.1.0</FileVersion>
+    <Product>DontBlink</Product>
+    <Authors>DontBlink contributors</Authors>
+    <Description>Windows 3D 游戏视觉舒适性静态覆盖工具</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DontBlink.Core\DontBlink.Core.csproj" />
+    <ProjectReference Include="..\DontBlink.Infrastructure\DontBlink.Infrastructure.csproj" />
+    <ProjectReference Include="..\DontBlink.Overlay.Windows\DontBlink.Overlay.Windows.csproj" />
+    <ProjectReference Include="..\DontBlink.Platform.Windows\DontBlink.Platform.Windows.csproj" />
+  </ItemGroup>
+</Project>

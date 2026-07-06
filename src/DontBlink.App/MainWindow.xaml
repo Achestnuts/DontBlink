@@ -1,0 +1,283 @@
+<Window x:Class="DontBlink.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:DontBlink.App.Controls"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="DontBlink"
+        Width="1380"
+        Height="840"
+        MinWidth="1100"
+        MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="{StaticResource WindowBrush}">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0"
+                            ResizeBorderThickness="6"
+                            CornerRadius="0"
+                            GlassFrameThickness="0"
+                            UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <controls:LayerKindIconConverter x:Key="LayerKindIconConverter" />
+    </Window.Resources>
+
+    <Border BorderBrush="{StaticResource BorderStrongBrush}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border x:Name="TitleBar"
+                    Grid.Row="0"
+                    Background="#FF111920"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,0,1"
+                    MouseLeftButtonDown="TitleBarMouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="46" />
+                        <ColumnDefinition Width="46" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="14,0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="22" Height="22" Margin="0,0,10,0"
+                                Background="{StaticResource AccentMutedBrush}" CornerRadius="5">
+                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       Foreground="{StaticResource AccentBrush}" FontWeight="Bold" Text="D" />
+                        </Border>
+                        <TextBlock VerticalAlignment="Center" FontSize="14" FontWeight="SemiBold" Text="DontBlink" />
+                        <TextBlock Margin="10,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource SecondaryTextBrush}" Text="STATIC OVERLAY STUDIO" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Margin="0" BorderThickness="0" Background="Transparent"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="MinimizeWindowClicked" Content="—" />
+                    <Button Grid.Column="2" Margin="0" BorderThickness="0" Background="Transparent"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="MaximizeWindowClicked" Content="□" />
+                    <Button Grid.Column="3" Margin="0" BorderThickness="0" Background="Transparent"
+                            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+                            Click="CloseWindowClicked" Content="×" />
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="14">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="10" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="240" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Margin="0,0,8,0" VerticalAlignment="Center"
+                               Foreground="{StaticResource SecondaryTextBrush}" Text="{DynamicResource Profile}" />
+                    <ComboBox x:Name="ProfileComboBox" Grid.Column="1"
+                              DisplayMemberPath="Name" SelectionChanged="ProfileSelectionChanged" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <Button Click="SaveAsClicked" Content="{DynamicResource SaveAs}" />
+                        <Button Click="ImportClicked" Content="{DynamicResource Import}" />
+                        <Button Click="ExportClicked" Content="{DynamicResource Export}" />
+                        <Button Click="CopyShareCodeClicked" Content="{DynamicResource CopyShareCode}" />
+                        <Button Click="ImportShareCodeClicked" Content="{DynamicResource ImportShareCode}" />
+                        <Button Click="ResetClicked" Content="{DynamicResource Reset}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Orientation="Horizontal">
+                        <CheckBox x:Name="StartupCheckBox" Checked="StartupChanged" Unchecked="StartupChanged"
+                                  Content="{DynamicResource RunAtStartup}" />
+                        <ComboBox x:Name="LanguageComboBox" Width="118" SelectionChanged="LanguageChanged">
+                            <ComboBoxItem Tag="zh-CN" Content="简体中文" />
+                            <ComboBoxItem Tag="en-US" Content="English" />
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <Border Grid.Row="2" Padding="9" Background="{StaticResource PanelBrush}"
+                        BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Margin="4,0,14,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource SecondaryTextBrush}" Text="{DynamicResource Target}" />
+                        <RadioButton x:Name="DisplayRadioButton" Grid.Column="1" IsChecked="True"
+                                     VerticalAlignment="Center" Checked="TargetKindChanged"
+                                     Content="{DynamicResource DisplayTarget}" />
+                        <RadioButton x:Name="WindowRadioButton" Grid.Column="2"
+                                     VerticalAlignment="Center" Checked="TargetKindChanged"
+                                     Content="{DynamicResource WindowTarget}" />
+                        <ComboBox x:Name="TargetComboBox" Grid.Column="3" Margin="8,0"
+                                  SelectionChanged="TargetSelectionChanged" />
+                        <Button Grid.Column="4" Click="RefreshTargetsClicked" Content="{DynamicResource Refresh}" />
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="285" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="350" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Padding="12" Background="{StaticResource PanelBrush}"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock FontSize="17" FontWeight="SemiBold" Margin="2,0,0,9"
+                                       Text="{DynamicResource Layers}" />
+                            <ListBox x:Name="LayerListBox"
+                                     Grid.Row="1"
+                                     AllowDrop="True"
+                                     SelectionChanged="LayerSelectionChanged"
+                                     PreviewMouseLeftButtonDown="LayerListMouseLeftButtonDown"
+                                     PreviewMouseMove="LayerListMouseMove"
+                                     Drop="LayerListDrop">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid MinHeight="36">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="30" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       FontSize="17" Foreground="{StaticResource AccentBrush}"
+                                                       Text="{Binding Kind, Converter={StaticResource LayerKindIconConverter}}" />
+                                            <TextBlock Grid.Column="1" Margin="7,0" VerticalAlignment="Center"
+                                                       Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                            <ToggleButton Grid.Column="2"
+                                                          Style="{StaticResource LockToggleButtonStyle}"
+                                                          IsChecked="{Binding IsLocked}"
+                                                          Click="LayerLockChanged" />
+                                            <ToggleButton Grid.Column="3"
+                                                          Style="{StaticResource VisibilityToggleButtonStyle}"
+                                                          IsChecked="{Binding IsVisible}"
+                                                          Click="LayerVisibilityChanged" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <Grid Grid.Row="2" Margin="0,8,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="AddLayerTypeComboBox" />
+                                <Button Grid.Column="1" Click="AddLayerClicked" Content="{DynamicResource Add}" />
+                            </Grid>
+                            <StackPanel Grid.Row="3" Orientation="Horizontal">
+                                <Button Click="DeleteLayerClicked" Content="{DynamicResource Delete}" />
+                                <Button Click="DuplicateLayerClicked" Content="{DynamicResource Duplicate}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2" Padding="10" Background="{StaticResource PanelBrush}"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="8" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="160" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Margin="2,0" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold"
+                                           Text="{DynamicResource Preview}" />
+                                <TextBlock Grid.Column="1" Margin="0,0,6,0" VerticalAlignment="Center"
+                                           Foreground="{StaticResource SecondaryTextBrush}"
+                                           Text="{DynamicResource Background}" />
+                                <ComboBox x:Name="PreviewBackgroundComboBox" Grid.Column="2"
+                                          SelectionChanged="PreviewBackgroundChanged" />
+                                <Button Grid.Column="3" Click="ImportPreviewBackgroundClicked"
+                                        Content="{DynamicResource ImportBackground}" />
+                            </Grid>
+                            <Border Grid.Row="2" Padding="8" Background="#FF0A0F14" CornerRadius="4">
+                                <controls:OverlayPreviewControl x:Name="PreviewControl" />
+                            </Border>
+                            <Grid Grid.Row="3" Margin="2,8,2,0">
+                                <TextBlock Foreground="{StaticResource SecondaryTextBrush}"
+                                           Text="拖动画布元素进行定位 · 中心自动吸附 · 按 Alt 临时取消吸附" />
+                                <CheckBox x:Name="EditModeCheckBox" HorizontalAlignment="Right"
+                                          Checked="EditModeChanged" Unchecked="EditModeChanged"
+                                          Content="{DynamicResource ActualEditMode}" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="4" Padding="13" Background="{StaticResource PanelBrush}"
+                            BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="6">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <TextBlock FontSize="17" FontWeight="SemiBold" Margin="2,0,0,8"
+                                       Text="{DynamicResource Parameters}" />
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                                <StackPanel x:Name="ParameterPanel" />
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse x:Name="StatusIndicator" Width="9" Height="9" Margin="2,0,8,0" Fill="SlateGray" />
+                        <TextBlock x:Name="StatusText" VerticalAlignment="Center"
+                                   Foreground="{StaticResource SecondaryTextBrush}"
+                                   Text="{DynamicResource OverlayOff}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="8,0,12,0" Orientation="Horizontal">
+                        <TextBlock Margin="0,0,6,0" VerticalAlignment="Center"
+                                   Foreground="{StaticResource SecondaryTextBrush}" Text="{DynamicResource HotKey}" />
+                        <TextBox x:Name="HotKeyTextBox" Width="120" IsReadOnly="True"
+                                 PreviewKeyDown="HotKeyPreviewKeyDown" />
+                        <Button Click="ApplyHotKeyClicked" Content="{DynamicResource ApplyHotKey}" />
+                    </StackPanel>
+                    <Button x:Name="OverlayToggleButton" Grid.Column="2" MinWidth="145"
+                            Click="ToggleOverlayClicked" Background="{StaticResource AccentBrush}"
+                            Foreground="#FF071014" FontWeight="SemiBold"
+                            Content="{DynamicResource StartOverlay}" />
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
